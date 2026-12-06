@@ -8,6 +8,7 @@ To add your own logo, go into the mod directory, and use the template.png file a
 Currently the logos included are
 * `logo_promo_art.png`
 * `logo_archeologist_edition.png`
+* `logo_alpha.png`
 * and `logo_titlereplacer.png` (the default one)
 
 Note that you can also use `template.png` and `template_ow.png` as the logo
