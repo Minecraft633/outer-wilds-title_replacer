@@ -28,7 +28,8 @@ namespace TitleReplacer
 
             var tex = ModHelper.Assets.GetTexture(ModHelper.Config.GetSettingsValue<string>("Path to logo"));
             var anim = GameObject.FindObjectOfType<TitleAnimRenderer>();
-
+            var staticlogo = ModHelper.Config.GetSettingsValue<bool>("Is logo static? (Use if your logo doesn't match the current Outer Wilds logo)");
+            
             var cam = Camera.main;
             foreach (var buf in cam.GetCommandBuffers(CameraEvent.AfterEverything)
                                    .Where(b => b.name == "AnimatedTitleUI").ToArray())
