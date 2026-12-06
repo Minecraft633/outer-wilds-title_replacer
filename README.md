@@ -9,4 +9,5 @@ Currently the logos included are
 * `logo_promo_art.png`
 * `logo_archeologist_edition.png`
 * and `logo_titlereplacer.png` (the default one)
+
 Note that you can also use `template.png` and `template_ow.png` as the logo
