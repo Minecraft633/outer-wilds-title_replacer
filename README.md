@@ -1,3 +1,5 @@
+<img width="1249" height="500" alt="banner" src="https://github.com/user-attachments/assets/3e424b3d-6dcd-42d7-8817-cf121549ad57" />
+
 # Title Replacer
 This mod allows you to replace the logo in your title screen, inspired by the [cursed main menu mod](https://outerwildsmods.com/mods/titlescreenbugfix/) by xen, aswell as the 2 popular Kerbal Space Program UI mods, TextureReplacer and HUDReplacer, with code taken from [New Horizons](https://outerwildsmods.com/mods/newhorizons/), meaning that this is an amalgam of 2 different Outer Wilds mods
 ## How to use
