@@ -2,7 +2,7 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <ProjectView>ProjectFiles</ProjectView>
-    <OutputPath>F:\SteamLibrary\steamapps\common\Outer Wilds\OuterWilds_Data\OWML\Mods\gany.TitleReplacer</OutputPath>
+    <OutputPath>$(AppData)/OuterWildsModManager/OWML/Mods/gany.TitleReplacer</OutputPath>
   </PropertyGroup>
 </Project>
 
