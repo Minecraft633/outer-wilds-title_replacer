@@ -16,6 +16,7 @@
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="1.2.0.1" />
     <PackageReference Include="OWML" Version="2.1.0" />
     <PackageReference Include="OuterWildsGameLibs" Version="1.1.11.73" />
   </ItemGroup>
@@ -26,14 +27,5 @@
     <None Include="manifest.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-	<None Include="real_logo.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-	<None Include="real_logo_alt.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="TitleReplacer.csproj.user" />
   </ItemGroup>
 </Project>
