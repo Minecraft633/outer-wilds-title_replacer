@@ -1,4 +1,5 @@
-﻿using OWML.Common;
+﻿using Harmony;
+using OWML.Common;
 using OWML.ModHelper;
 using System;
 using System.Linq;
@@ -9,6 +10,7 @@ using UnityEngine.UI;
 
 namespace TitleReplacer
 {
+    [HarmonyPatch]
     public class TitleReplacer : ModBehaviour
     {
         private TitleAnimationController gfxController;
@@ -60,7 +62,7 @@ namespace TitleReplacer
 
                 animRenderer._logoMaterial = retexturedLogoMaterial;
                 retexturedLogoMaterial.mainTexture = tex;
-                //insert wait until title here
+
                 animRenderer.Awake();
             }
         }
