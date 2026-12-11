@@ -1,11 +1,10 @@
-﻿using Harmony;
+﻿using HarmonyLib;
 using OWML.Common;
 using OWML.ModHelper;
-using System;
 using System.Linq;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace TitleReplacer
@@ -13,58 +12,63 @@ namespace TitleReplacer
     [HarmonyPatch]
     public class TitleReplacer : ModBehaviour
     {
-        private TitleAnimationController gfxController;
+        static IModHelper helper;
 
         private void Start()
         {
-            ModHelper.Console.WriteLine($"TitleReplacer loaded!", MessageType.Info);
-            SceneManager.sceneLoaded += OnSceneLoaded;
-
-            //TitleScreen is already open
-            OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+            helper = ModHelper;
+            new Harmony("TitleReplacer").PatchAll(Assembly.GetExecutingAssembly());
+            ModHelper.Console.WriteLine("TitleReplacer loaded!", MessageType.Info);
         }
 
-        void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        static bool IsStatic()
         {
-            if (scene.name != "TitleScreen") return;
+            return helper.Config.GetSettingsValue<bool>("Static logo (If your logo doesn't match the current Outer Wilds logo)");
+        }
 
-            var tex = ModHelper.Assets.GetTexture(ModHelper.Config.GetSettingsValue<string>("Path to logo"));
-            var anim = GameObject.FindObjectOfType<TitleAnimRenderer>();
-            var staticlogo = ModHelper.Config.GetSettingsValue<bool>("Is logo static? (Use if your logo doesn't match the current Outer Wilds logo)");
+        static Texture2D GetLogo()
+        {
+            return helper.Assets.GetTexture(helper.Config.GetSettingsValue<string>("Path to logo"));
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(TitleAnimRenderer), "Awake")]
+        static void BeforeAwake(ref Material ____logoMaterial)
+        {
+            if (IsStatic()) return;
+
+            ____logoMaterial = GameObject.Instantiate(____logoMaterial);
+            ____logoMaterial.mainTexture = GetLogo();
+        }
+        //world peace vs world war ahh functions
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(TitleAnimRenderer), "Awake")]
+        static void AfterAwake(TitleAnimRenderer __instance, CanvasGroup ____logoGroup)
+        {
+            if (!IsStatic()) return;
+
+            var tex = GetLogo();
             var cam = Camera.main;
 
-            if (staticlogo)
-            {
-                foreach (var buf in cam.GetCommandBuffers(CameraEvent.AfterEverything)
-                       .Where(b => b.name == "AnimatedTitleUI").ToArray())
-                    cam.RemoveCommandBuffer(CameraEvent.AfterEverything, buf); // kill that boy
+            foreach (var buf in cam.GetCommandBuffers(CameraEvent.AfterEverything)
+                   .Where(b => b.name == "AnimatedTitleUI").ToArray())
+                cam.RemoveCommandBuffer(CameraEvent.AfterEverything, buf); // you shall be killed.
 
-                foreach (var r in anim.GetComponentsInChildren<SkinnedMeshRenderer>()) r.enabled = false;
+            foreach (var r in __instance.GetComponentsInChildren<SkinnedMeshRenderer>()) r.enabled = false; // you shall be killed number 2
 
-                var go = new GameObject("CustomLogo", typeof(RectTransform), typeof(RawImage));
-                go.transform.SetParent(anim._logoGroup.transform, false);
-                var img = go.GetComponent<RawImage>();
-                img.texture = tex;
-                img.raycastTarget = false;
+            var go = new GameObject("CustomLogo", typeof(RectTransform), typeof(RawImage));
+            go.transform.SetParent(____logoGroup.transform, false); // hii guys i am the logo i surely didn't kill the old one
+            var img = go.GetComponent<RawImage>();
+            img.texture = tex;
+            img.raycastTarget = false;
 
-                var rt = (RectTransform)go.transform;
-                float width = 500f;
-                float height = width * tex.height / tex.width;
-                rt.anchorMin = rt.anchorMax = new Vector2(0.195f, 0.77f);
-                rt.pivot = new Vector2(0.5f, 0.5f);
-                rt.sizeDelta = new Vector2(width, height);
-                rt.anchoredPosition = Vector2.zero;
-            }
-            else
-            {
-                var animRenderer = GameObject.FindObjectOfType<TitleAnimRenderer>();
-                var retexturedLogoMaterial = GameObject.Instantiate(animRenderer._logoMaterial);
-
-                animRenderer._logoMaterial = retexturedLogoMaterial;
-                retexturedLogoMaterial.mainTexture = tex;
-
-                animRenderer.Awake();
-            }
+            var rt = (RectTransform)go.transform; // boring ahh positions code
+            float width = 500f;
+            float height = width * tex.height / tex.width;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.195f, 0.77f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(width, height);
+            rt.anchoredPosition = Vector2.zero;
         }
     }
 }

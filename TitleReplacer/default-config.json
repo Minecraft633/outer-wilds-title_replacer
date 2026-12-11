@@ -3,6 +3,6 @@
     "enabled": true,
     "settings": {
         "Path to logo": "logo_titlereplacer.png",
-        "Is logo static? (Use if your logo doesn't match the current Outer Wilds logo)": false
+        "Static logo (If your logo doesn't match the current Outer Wilds logo)": false
     }
 }
