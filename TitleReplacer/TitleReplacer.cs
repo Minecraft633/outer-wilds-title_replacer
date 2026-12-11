@@ -57,8 +57,11 @@ namespace TitleReplacer
             {
                 var animRenderer = GameObject.FindObjectOfType<TitleAnimRenderer>();
                 var retexturedLogoMaterial = GameObject.Instantiate(animRenderer._logoMaterial);
-                retexturedLogoMaterial.mainTexture = tex;
+
                 animRenderer._logoMaterial = retexturedLogoMaterial;
+                retexturedLogoMaterial.mainTexture = tex;
+                //insert wait until title here
+                animRenderer.Awake();
             }
         }
     }
