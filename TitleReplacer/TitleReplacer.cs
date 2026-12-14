@@ -19,6 +19,21 @@ namespace TitleReplacer
             helper = ModHelper;
             new Harmony("TitleReplacer").PatchAll(Assembly.GetExecutingAssembly());
             ModHelper.Console.WriteLine("TitleReplacer loaded!", MessageType.Info);
+            var anim = FindObjectOfType<TitleAnimRenderer>(); // while they are out partying btw
+            if (anim != null)
+            {
+                RemoveTitleBuffer(); // ahhh almost almost
+                AccessTools.Method(typeof(TitleAnimRenderer), "Awake").Invoke(anim, null);
+            }
+        }
+
+        static void RemoveTitleBuffer()
+        {
+            var cam = Camera.main;
+
+            foreach (var buf in cam.GetCommandBuffers(CameraEvent.AfterEverything)
+                   .Where(b => b.name == "AnimatedTitleUI").ToArray())
+                cam.RemoveCommandBuffer(CameraEvent.AfterEverything, buf);
         }
 
         static bool IsStatic()
@@ -48,11 +63,7 @@ namespace TitleReplacer
             if (!IsStatic()) return;
 
             var tex = GetLogo();
-            var cam = Camera.main;
-
-            foreach (var buf in cam.GetCommandBuffers(CameraEvent.AfterEverything)
-                   .Where(b => b.name == "AnimatedTitleUI").ToArray())
-                cam.RemoveCommandBuffer(CameraEvent.AfterEverything, buf); // you shall be killed.
+            RemoveTitleBuffer();
 
             foreach (var r in __instance.GetComponentsInChildren<SkinnedMeshRenderer>()) r.enabled = false; // you shall be killed number 2
 
